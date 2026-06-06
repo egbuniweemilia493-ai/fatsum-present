@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday! ✨</title>
+  <!-- Google Fonts for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Background Particle Canvas -->
+  <canvas id="bg-canvas"></canvas>
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Glowing background blobs for glassmorphic depth -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- Primary Interactive Container -->
+  <main class="container">
+    <div class="card-container" id="card-container">
+      <div class="card-inner" id="card-inner">
+        
+        <!-- CARD FRONT: Age Selection Screen -->
+        <div class="card-face card-front">
+          <div class="card-glow"></div>
+          <div class="card-content">
+            <div class="gift-icon">🎁</div>
+            <h1 class="title font-serif">A Little Surprise...</h1>
+            <p class="subtitle">Happy Birthday! Before we begin, clarify something for me...</p>
+            <p class="question-text">Are you turning 16 or 17 today?</p>
+            
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="selectAge(16)">
+                <span>I'm 16! 🎈</span>
+              </button>
+              <button class="btn btn-secondary" onclick="selectAge(17)">
+                <span>I'm 17! 💫</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- CARD BACK: Birthday Greeting & Music Player -->
+        <div class="card-face card-back">
+          <div class="card-glow"></div>
+          <div class="card-content">
+            
+            <!-- Audio Player Widget / Vinyl Record -->
+            <div class="player-container">
+              <div class="disc-outer">
+                <div class="disc-wrapper" id="disc-wrapper" onclick="togglePlay()">
+                  <img src="file_000000005fc872438555045bd6120381.png" alt="Fatsum Peace Akos" class="avatar-img" id="avatar-img">
+                  <div class="disc-center"></div>
+                </div>
+                <!-- Floating age badge on the disc -->
+                <span class="age-badge-overlay" id="age-badge">17</span>
+              </div>
+              
+              <div class="player-controls">
+                <button class="player-btn" id="play-pause-btn" onclick="togglePlay()">
+                  <span id="play-icon">⏸️</span>
+                </button>
+                <div class="song-info">
+                  <span class="song-title">Sirens & Logdrums 🥁</span>
+                  <span class="song-artist">Birthday DJ Mix</span>
+                </div>
+              </div>
+            </div>
+            
+            <h1 class="title font-serif animate-pop">Happy Birthday! 🎉</h1>
+            <p class="wishes-text" id="personalized-msg">
+              Wishing you a spectacular year ahead filled with joy, wonderful adventures, and unforgettable memories!
+            </p>
+            
+            <div class="divider"></div>
+            
+            <!-- Interactive Wish Jar -->
+            <div class="wish-jar-section">
+              <h3>Make a Wish 🌟</h3>
+              <p class="wish-desc">Type a birthday wish below and release it into the cosmos! (Do not insult Max, or your wish won't be granted! 🤫)</p>
+              <div class="wish-input-wrapper">
+                <input type="text" id="wish-input" placeholder="My birthday wish is..." maxlength="100">
+                <button class="btn btn-send" id="send-wish-btn" onclick="releaseWish()">
+                  <span>Release ✨</span>
+                </button>
+              </div>
+              <div class="wish-particles" id="wish-particles-container"></div>
+            </div>
+
+            <button class="btn btn-restart" onclick="resetGreeting()">
+              <span>Go Back 🔄</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
